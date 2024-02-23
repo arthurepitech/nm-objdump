@@ -8,7 +8,7 @@
 NAME		=	my_objdump
 TEST_NAME	=	unit_tests
 
-SRC			=	main.c						\
+SRC			=	src/main.c					\
 
 TEST_SRC	=	tests/tests_objdump.c		\
 
