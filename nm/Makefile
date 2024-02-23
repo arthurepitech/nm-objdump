@@ -8,7 +8,15 @@
 NAME		=	my_nm
 TEST_NAME	=	unit_tests
 
-SRC			=	main.c						\
+SRC			=	src/main.c				\
+				src/my_nm.c				\
+				src/open_file.c			\
+				src/get_file_memory.c	\
+				src/get_file_stat.c		\
+				src/process_elf_file.c	\
+				src/is_elf_file.c		\
+				src/handle_elf_32.c		\
+				src/handle_elf_64.c		\
 
 TEST_SRC	=	tests/tests_nm.c		\
 
