@@ -11,9 +11,11 @@ int my_nm(char *filepath)
 {
     int return_value = 0;
     int file = open_file(filepath);
+    void *file_memory = NULL;
+
     if (file == -1)
         return 84;
-    void *file_memory = get_file_memory(file);
+    file_memory = get_file_memory(file);
     if (file_memory == NULL) {
         close(file);
         return 84;
