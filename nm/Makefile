@@ -18,12 +18,12 @@ SRC			=	src/main.c				\
 				src/handle_elf_32.c		\
 				src/handle_elf_64.c		\
 
-TEST_SRC	=	tests/tests_nm.c		\
 
 OBJ			=	$(SRC:.c=.o)
 
 COV_DIR		=	tests/gcovr
 TEST_FLAGS	=	 -Wall -Wextra --coverage -lcriterion -I./include
+GCOVR_FLAGS	=	--exclude tests/ --sort-uncovered --print-summary
 
 all: 	$(NAME)
 
@@ -54,7 +54,7 @@ tests_run:
 gcovr: tests_run
 	rm -rf $(COV_DIR)/coverage.*
 	mkdir -p $(COV_DIR)
-	gcovr --exclude tests/ --sort-uncovered --print-summary --html --html-details -o $(COV_DIR)/coverage.html
+	gcovr $(GCOVR_FLAGS) --html --html-details -o $(COV_DIR)/coverage.html
 	make clean
 
 .PHONY: all clean fclean re

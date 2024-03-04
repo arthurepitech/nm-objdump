@@ -11,6 +11,7 @@
 struct stat get_file_stat(int file)
 {
     struct stat s;
+
     if (fstat(file, &s) < 0) {
         perror("fstat");
         return s;

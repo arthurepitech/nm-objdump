@@ -11,6 +11,7 @@
 int open_file(char *filepath)
 {
     int file = open(filepath, O_RDONLY);
+
     if (file < 0) {
         perror("open");
         return -1;
