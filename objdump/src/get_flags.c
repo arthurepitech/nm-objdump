@@ -22,7 +22,7 @@ char *check_flags(char *av, char *flags)
             actual_flag++;
             continue;
         }
-        printf("Invalid flag\n");
+        printf("Invalid flag %c\n", av[i]);
         exit(84);
     }
     return flags;
