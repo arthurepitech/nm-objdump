@@ -8,8 +8,11 @@
 NAME		=	my_objdump
 TEST_NAME	=	unit_tests
 
-SRC			=	src/main.c					\
-
+SRC			=	src/main.c			\
+				src/print_help.c	\
+				src/get_flags.c		\
+				src/my_strlen.c		\
+				src/my_objdump.c	\
 
 OBJ			=	$(SRC:.c=.o)
 
