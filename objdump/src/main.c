@@ -12,7 +12,6 @@ int main(int ac, char **av)
     int return_value = 0;
     char *flags = get_flags(ac, av);
 
-    printf("flags: %s\n", flags);
     if (flags == NULL)
         return print_help();
     if (ac < 3)
