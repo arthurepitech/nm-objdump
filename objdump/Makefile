@@ -10,7 +10,6 @@ TEST_NAME	=	unit_tests
 
 SRC			=	src/main.c					\
 
-TEST_SRC	=	tests/tests_objdump.c		\
 
 OBJ			=	$(SRC:.c=.o)
 

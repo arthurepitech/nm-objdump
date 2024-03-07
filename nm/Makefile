@@ -8,8 +8,9 @@
 NAME		=	my_nm
 TEST_NAME	=	unit_tests
 
-SRC			=	src/main.c						\
-				src/my_nm.c						\
+MAIN 		=	src/main.c
+
+SRC			=	src/my_nm.c						\
 				src/init_elf_file.c				\
 				src/open_file.c					\
 				src/get_file_memory.c			\
@@ -24,8 +25,11 @@ SRC			=	src/main.c						\
 				src/print_symbols_64.c			\
 				src/get_symbol_type_64.c		\
 
+TEST_SRC	=	tests/test_symbol_prefix_rank.c			\
+				tests/test_open_file.c					\
 
-OBJ			=	$(SRC:.c=.o)
+OBJ			=	$(SRC:.c=.o)	\
+				$(MAIN:.c=.o)	\
 
 COV_DIR		=	tests/gcovr
 TEST_FLAGS	=	 -Wall -Wextra --coverage -lcriterion -I./include
