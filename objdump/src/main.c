@@ -5,7 +5,7 @@
 ** main
 */
 
-#include "include/my_objdump.h"
+#include "../include/my_objdump.h"
 
 int main(int ac, char **av)
 {
