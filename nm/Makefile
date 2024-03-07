@@ -8,15 +8,21 @@
 NAME		=	my_nm
 TEST_NAME	=	unit_tests
 
-SRC			=	src/main.c				\
-				src/my_nm.c				\
-				src/open_file.c			\
-				src/get_file_memory.c	\
-				src/get_file_stat.c		\
-				src/process_elf_file.c	\
-				src/is_elf_file.c		\
-				src/handle_elf_32.c		\
-				src/handle_elf_64.c		\
+SRC			=	src/main.c						\
+				src/my_nm.c						\
+				src/init_elf_file.c				\
+				src/open_file.c					\
+				src/get_file_memory.c			\
+				src/get_file_stat.c				\
+				src/process_elf_file.c			\
+				src/is_elf_file.c				\
+				src/handle_elf_32.c				\
+				src/handle_elf_64.c				\
+				src/symbol_prefix_rank.c		\
+				src/check_sym_name.c			\
+				src/check_file_integrity_64.c	\
+				src/print_symbols_64.c			\
+				src/get_symbol_type_64.c		\
 
 
 OBJ			=	$(SRC:.c=.o)
