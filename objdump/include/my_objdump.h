@@ -44,4 +44,4 @@ struct stat get_file_stat(int file);
 void *get_file_memory(int file);
 
 void display_file_headers(my_objdump_t *objdump);
-void display_section_contents(char *filename);
+void display_section_contents(my_objdump_t *objdump);
