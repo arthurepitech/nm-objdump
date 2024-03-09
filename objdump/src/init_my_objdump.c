@@ -19,5 +19,9 @@ my_objdump_t *init_my_objdump(int ac, char **av)
         return NULL;
     }
     objdump->fd = 0;
+    objdump->filename = NULL;
+    objdump->file_memory = NULL;
+    objdump->file_stat = (struct stat){0};
+    objdump->files_path = get_files_path(ac, av);
     return objdump;
 }

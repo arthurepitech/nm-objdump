@@ -8,13 +8,19 @@
 NAME		=	my_objdump
 TEST_NAME	=	unit_tests
 
-SRC			=	src/main.c					\
-				src/init_my_objdump.c		\
-				src/destroy_my_objdump.c	\
-				src/print_help.c			\
-				src/get_flags.c				\
-				src/my_strlen.c				\
-				src/my_objdump.c			\
+SRC			=	src/main.c						\
+				src/init_my_objdump.c			\
+				src/destroy_my_objdump.c		\
+				src/print_help.c				\
+				src/get_files_path.c			\
+				src/get_flags.c					\
+				src/my_strlen.c					\
+				src/my_objdump.c				\
+				src/is_elf_file.c 				\
+				src/get_file_stat.c				\
+				src/get_file_memory.c			\
+				src/display_file_headers.c 		\
+				src/display_section_contents.c	\
 
 OBJ			=	$(SRC:.c=.o)
 
