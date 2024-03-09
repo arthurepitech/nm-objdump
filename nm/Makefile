@@ -25,9 +25,6 @@ SRC			=	src/my_nm.c						\
 				src/print_symbols_64.c			\
 				src/get_symbol_type_64.c		\
 
-TEST_SRC	=	tests/test_symbol_prefix_rank.c			\
-				tests/test_open_file.c					\
-
 OBJ			=	$(SRC:.c=.o)	\
 				$(MAIN:.c=.o)	\
 
