@@ -56,6 +56,7 @@ int my_objdump(char *filename, my_objdump_t *objdump)
     }
     if (check_all_errors(objdump))
         return 84;
+    printf("%s:\tfile format elf64-little\n", objdump->filename);
     for (int i = 0; objdump->flags[i] != '\0'; i++) {
         if (!check_flags_to_display(objdump->flags[i], objdump))
             return 84;
