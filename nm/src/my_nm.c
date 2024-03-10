@@ -22,6 +22,7 @@ int my_nm(char *filepath)
         return 84;
     }
     elf_file = init_elf_file(file_memory, get_file_stat(file).st_size);
+    elf_file->filename = filepath;
     return_value = process_elf_file(elf_file);
     munmap(file_memory, (get_file_stat(file).st_size));
     close(file);

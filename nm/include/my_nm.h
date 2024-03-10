@@ -37,6 +37,7 @@ typedef struct {
     Elf64_Shdr *shdr64;
     Elf32_Shdr *shdr32;
     char *strtab;
+    char *filename;
 } Elf_File;
 
 int my_nm(char *filepath);
