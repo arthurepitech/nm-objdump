@@ -32,7 +32,7 @@ static void extract_symbols_64(Elf_File *elf_file)
 int handle_elf_64(Elf_File *elf_file)
 {
     if (!check_file_integrity_64(elf_file)) {
-        fprintf(stderr, "File format not recognized\n");
+        fprintf(stderr, "%s file format not recognized\n", elf_file->filename);
         return 0;
     }
     extract_symbols_64(elf_file);
