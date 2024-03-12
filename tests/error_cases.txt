@@ -1,0 +1,14 @@
+# Exit status of cases without a GNU recording (run from tests/fixtures/bin).
+# expected status|tool|arguments. The subject: errors on the error output, then 84.
+84|nm|-x hello
+84|nm|.
+84|nm|hello missing_file
+84|nm|
+84|objdump|hello
+84|objdump|-x hello
+84|objdump|--bogus hello
+84|objdump|-f .
+84|objdump|-f missing_file greet.o
+84|objdump|-s
+0|nm|--help
+0|objdump|--help

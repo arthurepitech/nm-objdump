@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>nm &amp; objdump: look inside compiled programs, in your browser</title>
+    <meta name="description" content="my_nm and my_objdump, two ELF inspection tools written in C and compiled to WebAssembly. See the functions, header and raw bytes of sample binaries or your own files, without uploading them." />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0c10" />
+    <meta property="og:title" content="nm & objdump, in your browser" />
+    <meta property="og:description" content="Two ELF inspection tools written in C, running in WebAssembly." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#demo">Skip to the demo</a>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="brand" href="#top">
+          <img class="brand__mark" src="./favicon.svg" alt="" width="28" height="28" />
+          <span class="brand__name">nm &amp; objdump</span>
+        </a>
+        <nav class="topbar__nav" aria-label="Sections">
+          <a href="#rules">Rules</a>
+          <a href="#tools">What they show</a>
+          <a href="#demo">Try it</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#quality">Tests</a>
+        </nav>
+        <ul class="topbar__links" aria-label="Elsewhere">
+          <li><a class="subject-link" href="https://github.com/Studio-17/Epitech-Subjects/blob/main/Semester-4/B-PSU-400/NmObjdump/NmObjdump/B-PSU-400_nm-objdump.pdf" target="_blank" rel="noopener noreferrer" aria-label="The Epitech subject: PDF in Studio-17/Epitech-Subjects on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><span class="subject-link__label">Subject</span></a></li>
+          <li><a class="icon-link" href="https://github.com/arthurepitech/nm-objdump" target="_blank" rel="noopener noreferrer" aria-label="Source code on GitHub (opens in a new tab)" title="Source code on GitHub"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg></a></li>
+          <li><a class="icon-link" href="https://www.linkedin.com/in/arthur-dossantos-tech/" target="_blank" rel="noopener noreferrer" aria-label="Arthur Dos Santos on LinkedIn (opens in a new tab)" title="Arthur Dos Santos on LinkedIn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg></a></li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="page">
+      <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero__text">
+            <p class="eyebrow">Binary inspection, running in your browser</p>
+            <h1 id="hero-title">nm <span>&amp;</span> objdump</h1>
+            <p class="lede">
+              Look inside a compiled program: the functions and variables it contains, the
+              libraries it relies on, the processor it was built for, and its raw bytes. Two
+              classic Linux tools, reimplemented in C, running on this page.
+            </p>
+            <div class="hero__actions">
+              <a class="button button--primary" href="#demo">Try it now</a>
+              <a class="button" href="#tools">What do they show?</a>
+            </div>
+            <p class="hero__privacy">Files you open are read in this tab and never uploaded.</p>
+          </div>
+          <section class="project-card" aria-label="About the project">
+            <dl>
+              <div>
+                <dt>School</dt>
+                <dd><span class="tag tag--accent">Epitech</span><span class="tag">Tek2</span></dd>
+              </div>
+              <div>
+                <dt>Year</dt>
+                <dd><span class="tag">2024</span></dd>
+              </div>
+              <div>
+                <dt>Team</dt>
+                <dd><span class="tag">Solo</span></dd>
+              </div>
+              <div>
+                <dt>Stack</dt>
+                <dd><span class="tag">C11</span><span class="tag">Emscripten</span><span class="tag">WebAssembly</span><span class="tag">TypeScript</span></dd>
+              </div>
+              <div>
+                <dt>Skills</dt>
+                <dd><span class="tag">Binary formats</span><span class="tag">Defensive parsing</span><span class="tag">Testing</span></dd>
+              </div>
+            </dl>
+          </section>
+        </section>
+
+        <ul class="metrics" aria-label="Key figures">
+          <li><strong>32/32</strong><span>outputs identical to GNU binutils 2.40, errors aside: they exit with 84, as the subject asks</span></li>
+          <li><strong>46,602</strong><span>damaged files read without a crash</span></li>
+          <li>
+            <strong>4</strong><span>kinds of ELF files read</span>
+            <span class="metrics__tags"><span class="tag">executables</span><span class="tag">objects</span><span class="tag">libraries</span><span class="tag">archives</span></span>
+          </li>
+          <li><strong>22 KB</strong><span>per tool in WebAssembly, no server needed</span></li>
+        </ul>
+
+        <section class="section" id="rules" aria-labelledby="rules-title">
+          <header class="section-head">
+            <p class="section-head__index">01</p>
+            <h2 id="rules-title">The subject's rules</h2>
+            <p>
+              The school's subject says what the two programs must do, and which functions they
+              may not call. Here are its rules, and the proof, taken from the compiled programs on
+              every push.
+            </p>
+          </header>
+          <div class="rules">
+            <article class="rules__card">
+              <h3>What the subject imposes</h3>
+              <dl class="rules__list">
+                <div>
+                  <dt>Programs</dt>
+                  <dd class="rules__tags"><span class="tag">my_nm</span><span class="tag">my_objdump</span></dd>
+                </div>
+                <div>
+                  <dt>Language</dt>
+                  <dd class="rules__tags"><span class="tag">C</span></dd>
+                </div>
+                <div>
+                  <dt>Makefile</dt>
+                  <dd class="rules__tags"><span class="tag">nm</span><span class="tag">objdump</span><span class="tag">all</span><span class="tag">re</span><span class="tag">clean</span><span class="tag">fclean</span></dd>
+                </div>
+                <div>
+                  <dt>Behaviour</dt>
+                  <dd>my_nm is nm without options, my_objdump is objdump with <code>-f</code> and <code>-s</code>. Both take several files and print exactly what the system's tools print.</dd>
+                </div>
+                <div>
+                  <dt>Files</dt>
+                  <dd class="rules__tags"><span class="tag">objects .o</span><span class="tag">archives .a</span><span class="tag">shared .so</span><span class="tag">executables</span></dd>
+                </div>
+                <div>
+                  <dt>Errors</dt>
+                  <dd>A message on the error output, then exit status 84 (0 when all went well).</dd>
+                </div>
+                <div>
+                  <dt>Bonuses</dt>
+                  <dd>Other options would be bonuses, kept in a <code>bonus/</code> directory. This delivery has none.</dd>
+                </div>
+              </dl>
+            </article>
+            <article class="rules__card">
+              <h3>Forbidden functions</h3>
+              <blockquote class="rules__quote">
+                <p>Unauthorized functions: exec*, system and any other function which could execute nm or objdump.</p>
+              </blockquote>
+              <p>
+                Every other function of the C library is allowed. The check refuses these, and any
+                of them in a compiled program fails the build:
+              </p>
+              <div id="subject-forbidden"></div>
+              <p class="rules__card-note">
+                The list is kept in <code>subject/forbidden-functions.txt</code>; CI compares it with
+                what <code>nm -u</code> finds in the compiled programs.
+              </p>
+            </article>
+            <article class="rules__card rules__card--wide">
+              <h3>Checked on every push</h3>
+              <p class="rules__intro">
+                CI builds the two programs for x86-64 Linux with the Makefile, then lists the
+                functions they import from the C library.
+              </p>
+              <div id="subject-check"><p class="check__pending">Reading the recording of the check…</p></div>
+            </article>
+            <article class="rules__card rules__card--wide">
+              <h3>Where it differs from GNU, on purpose</h3>
+              <ul class="rules__differences">
+                <li>Errors exit with 84, where GNU nm and objdump return 1. The comparison with GNU expects 84.</li>
+                <li>Messages start with the program's name, <code>my_nm:</code> instead of <code>nm:</code>. The comparison allows it.</li>
+                <li>A file without symbols is not an error: like GNU, my_nm says <code>no symbols</code> and exits with 0.</li>
+                <li>On this page, Emscripten compiles the same C files; its C library reads the files from memory instead of the disk. The check above is on the native Linux programs.</li>
+              </ul>
+              <div class="rules__source">
+                <a class="button" href="https://github.com/Studio-17/Epitech-Subjects/blob/main/Semester-4/B-PSU-400/NmObjdump/NmObjdump/B-PSU-400_nm-objdump.pdf" target="_blank" rel="noopener noreferrer">Read the subject</a>
+                <p>The public copy is edition 2.2.2. The project followed edition 3: same rules.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="tools" aria-labelledby="tools-title">
+          <header class="section-head">
+            <p class="section-head__index">02</p>
+            <h2 id="tools-title">What the two tools show</h2>
+            <p>
+              Programs, libraries and object files on Linux are stored in the ELF format. These
+              tools read that format without running the file. Engineers reach for them when a
+              build fails to link, to check what a binary contains, or before trusting a file
+              from elsewhere.
+            </p>
+          </header>
+          <div class="tools">
+            <article class="tool-card">
+              <header class="tool-card__head">
+                <code class="tool-card__name">nm</code>
+                <h3>The names inside a program</h3>
+              </header>
+              <p>
+                Lists the functions and variables a file defines, and the ones it borrows from a
+                library. One letter gives the kind of each name.
+              </p>
+              <pre class="snippet" tabindex="0" aria-label="Example: nm hello"><code><span class="t-prompt">$</span> nm hello
+<span class="t-dim">0000000000001154</span> <span class="t-type t-type--text">T</span> main
+<span class="t-dim">                </span> <span class="t-type t-type--undefined">U</span> puts@GLIBC_2.2.5
+<span class="t-dim">0000000000004018</span> <span class="t-type t-type--data">D</span> counter
+<span class="t-dim">0000000000004020</span> <span class="t-type t-type--bss">B</span> uninitialized</code></pre>
+              <ul class="key" aria-label="Letters in this example">
+                <li><span class="t-type t-type--text">T</span> code</li>
+                <li><span class="t-type t-type--undefined">U</span> from a library</li>
+                <li><span class="t-type t-type--data">D</span> data</li>
+                <li><span class="t-type t-type--bss">B</span> zeroed at start</li>
+              </ul>
+              <div class="tool-card__uses">
+                <h4>Used for</h4>
+                <ul class="tags">
+                  <li class="tag">Link errors</li>
+                  <li class="tag">Library APIs</li>
+                  <li class="tag">Imported functions</li>
+                </ul>
+              </div>
+            </article>
+            <article class="tool-card">
+              <header class="tool-card__head">
+                <code class="tool-card__name">objdump</code>
+                <h3>The header and the raw bytes</h3>
+              </header>
+              <p>
+                With <code>-f</code>, it reads the file header: the processor, 32 or 64 bit, and
+                where execution starts. With <code>-s</code>, it prints every section byte by
+                byte, next to the text it contains.
+              </p>
+              <pre class="snippet" tabindex="0" aria-label="Example: objdump -f hello32 and objdump -s greet.o"><code><span class="t-prompt">$</span> objdump -f hello32
+<span class="t-key">architecture: i386, flags 0x00000150:</span>
+<span class="t-key">start address 0x00001060</span>
+<span class="t-prompt">$</span> objdump -s greet.o
+<span class="t-section">Contents of section .rodata:</span>
+ <span class="t-dim">0000</span> <span class="t-hex">776f726c 64004865 6c6c6f2c 20257321</span>  <span class="t-ascii">world.Hello, %s!</span></code></pre>
+              <ul class="key" aria-label="Options in this example">
+                <li><code>-f</code> file header</li>
+                <li><code>-s</code> section contents</li>
+              </ul>
+              <div class="tool-card__uses">
+                <h4>Used for</h4>
+                <ul class="tags">
+                  <li class="tag">Target CPU checks</li>
+                  <li class="tag">Embedded strings</li>
+                  <li class="tag">Binary reviews</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="demo" aria-labelledby="demo-title">
+          <header class="section-head">
+            <p class="section-head__index">03</p>
+            <h2 id="demo-title">Try it</h2>
+            <p>
+              Every command runs the real C program, compiled to WebAssembly, in this tab. Start
+              with the four steps, then explore any file or type your own commands.
+            </p>
+          </header>
+          <div id="app" class="workspace" aria-busy="true">
+            <p class="loading">Loading the tools…</p>
+          </div>
+        </section>
+
+        <section class="section" id="architecture" aria-labelledby="arch-title">
+          <header class="section-head">
+            <p class="section-head__index">04</p>
+            <h2 id="arch-title">Architecture</h2>
+            <p>
+              One C library reads ELF files and archives; the two tools only format what it
+              returns. The same sources build the Linux binaries and the WebAssembly modules of
+              this page.
+            </p>
+          </header>
+          <ol class="arch">
+            <li class="arch__col">
+              <h3 class="arch__label">common/</h3>
+              <div class="arch__box arch__box--accent"><strong>elf_reader</strong><span>Validates the header and the section table, 32 and 64 bit, little endian, decoded byte by byte.</span></div>
+              <div class="arch__box"><strong>archive</strong><span>Members of static libraries, GNU and BSD long names.</span></div>
+              <div class="arch__box"><strong>file_buffer</strong><span>Loads the whole file once: parsing never touches the disk.</span></div>
+            </li>
+            <li class="arch__col">
+              <h3 class="arch__label">Tools</h3>
+              <div class="arch__box"><strong>nm/</strong><span>Collects .symtab, decides each type letter like BFD, sorts and prints.</span></div>
+              <div class="arch__box"><strong>objdump/</strong><span>-f: format, architecture, BFD flags, entry point. -s: hexadecimal dump.</span></div>
+            </li>
+            <li class="arch__col">
+              <h3 class="arch__label">Builds</h3>
+              <div class="arch__box"><strong>gcc → my_nm, my_objdump</strong><span>Linux binaries, also built with AddressSanitizer for the tests.</span></div>
+              <div class="arch__box"><strong>Emscripten → .wasm</strong><span>The same C, about 22 KB per tool, one fresh instance per command.</span></div>
+            </li>
+            <li class="arch__col">
+              <h3 class="arch__label">This page</h3>
+              <div class="arch__box"><strong>TypeScript shell</strong><span>Parses the command line, history, completion, files in memory.</span></div>
+              <div class="arch__box"><strong>Explanations</strong><span>Reads the output back and explains each symbol type, flag and section.</span></div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="section" id="quality" aria-labelledby="quality-title">
+          <header class="section-head">
+            <p class="section-head__index">05</p>
+            <h2 id="quality-title">Tested like a tool people rely on</h2>
+            <p>Every layer has its own tests, and the continuous integration runs them all on each push.</p>
+          </header>
+          <ul class="quality">
+            <li class="quality__item"><strong>32</strong><h3>Golden cases</h3><p>Byte for byte comparison with GNU binutils 2.40: executables, objects, libraries, archives, broken files. Where GNU fails with 1, the test expects 84.</p></li>
+            <li class="quality__item"><strong>19</strong><h3>C unit tests</h3><p>Criterion: bounds checks, every symbol letter, archive names, command line.</p></li>
+            <li class="quality__item"><strong>46,602</strong><h3>Damaged files</h3><p>Truncated and corrupted copies of every sample, run in memory under AddressSanitizer and UBSan in 9 seconds: no crash allowed.</p></li>
+            <li class="quality__item"><strong>118</strong><h3>Web tests</h3><p>Vitest runs the WebAssembly builds against the same golden outputs; Playwright drives the page on desktop and mobile, down to a 360 px screen.</p></li>
+          </ul>
+        </section>
+
+        <section class="section" id="notes" aria-labelledby="notes-title">
+          <header class="section-head">
+            <p class="section-head__index">06</p>
+            <h2 id="notes-title">Design notes</h2>
+            <p>Three choices that shape the project.</p>
+          </header>
+          <div class="notes">
+            <article>
+              <h3>A reader that never trusts the file</h3>
+              <p>
+                Every offset and size read from the file is checked against its length before use,
+                in 32 and 64 bit. A truncated or forged file is refused, never read out of bounds.
+                Damaged copies of every sample run under AddressSanitizer in the tests.
+              </p>
+            </article>
+            <article>
+              <h3>Same answer as GNU</h3>
+              <p>
+                Symbol letters follow the rules of the BFD library used by GNU binutils, and the
+                outputs are compared byte for byte with binutils 2.40 on 32 reference cases:
+                executables, objects, libraries, archives and broken files. The exit status of
+                errors is the one difference: 84, as the subject asks, where GNU returns 1.
+              </p>
+            </article>
+            <article>
+              <h3>The real program, in your browser</h3>
+              <p>
+                Emscripten compiles the C code to WebAssembly. Each command starts a fresh instance,
+                like launching a binary: no server, no upload, and the page works offline once loaded.
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Epitech project (2024). Designed and built by Arthur Dos Santos.</p>
+        <nav aria-label="Elsewhere">
+          <a href="https://github.com/arthurepitech">GitHub</a>
+          <a href="https://www.linkedin.com/in/arthur-dossantos-tech/">LinkedIn</a>
+          <a href="./third-party.html">Third-party software</a>
+        </nav>
+      </footer>
+    </div>
+    <div class="drop-overlay" aria-hidden="true"><p>Drop your file to inspect it</p></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

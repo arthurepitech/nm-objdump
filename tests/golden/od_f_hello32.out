@@ -1,0 +1,6 @@
+
+hello32:     file format elf32-i386
+architecture: i386, flags 0x00000150:
+HAS_SYMS, DYNAMIC, D_PAGED
+start address 0x00001060
+
