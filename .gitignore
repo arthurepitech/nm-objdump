@@ -2,4 +2,11 @@ bootstrap/*
 .vscode/*
 ex_output/*
 *.log
-*.DS_Store
+*.DS_Storemy_nm
+my_objdump
+*.o
+*.a
+*.gcda
+*.gcno
+unit_tests
+.DS_Store
