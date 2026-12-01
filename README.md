@@ -61,6 +61,12 @@ make robustness  # 46,602 damaged inputs under AddressSanitizer and UBSan
 
 How the fixtures and the golden outputs are produced: [tests/README.md](tests/README.md).
 
+## Deployment
+
+Each push to `main` that passes every check publishes the web demo as a signed image holding
+only its files (`web/site.Dockerfile`), with a build provenance attestation. The server installs
+it after checking that the signature comes from this repository's workflow on `main`.
+
 ## About
 
 Epitech project (Unix system programming module, 2024), written alone. Revised in 2026: new
