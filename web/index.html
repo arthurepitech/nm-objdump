@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>nm &amp; objdump, in your browser · Arthur Dos Santos</title>
+    <meta name="description" content="my_nm and my_objdump, two ELF inspection tools written in C and compiled to WebAssembly. Inspect sample binaries or your own files, without uploading them." />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0c10" />
+    <meta property="og:title" content="nm & objdump, in your browser" />
+    <meta property="og:description" content="Two ELF inspection tools written in C, running in WebAssembly." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="crumbs" href="https://github.com/arthurepitech" aria-label="All projects">
+          <span class="crumbs__mark" aria-hidden="true">AD</span>
+          <span class="crumbs__root">Projects</span>
+          <span class="crumbs__sep" aria-hidden="true">/</span>
+          <span class="crumbs__here">nm &amp; objdump</span>
+        </a>
+        <nav class="topbar__nav" aria-label="Sections">
+          <a href="#demo">Demo</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#quality">Tests</a>
+          <a href="#notes">Notes</a>
+        </nav>
+        <a class="button button--ghost button--small" href="https://github.com/arthurepitech/nm-objdump">Source</a>
+      </div>
+    </header>
+
+    <div class="page">
+      <main>
+        <section class="hero">
+          <div class="hero__text">
+            <p class="eyebrow">Binary inspection in C and WebAssembly</p>
+            <h1>nm <span>&amp;</span> objdump</h1>
+            <p class="lede">
+              Two tools that look inside compiled programs. They are written in C, and the very same
+              code runs on this page, compiled to WebAssembly. Inspect the samples, or open your own
+              Linux binaries: they never leave your browser.
+            </p>
+            <div class="hero__actions">
+              <a class="button button--primary" href="#demo">Try it</a>
+              <a class="button" href="https://github.com/arthurepitech/nm-objdump">Read the code</a>
+            </div>
+          </div>
+          <aside class="project-card" aria-label="Project">
+            <dl>
+              <div>
+                <dt>School</dt>
+                <dd><span class="tag tag--accent">Epitech</span><span class="tag">Tek2</span><span class="tag">2024</span></dd>
+              </div>
+              <div>
+                <dt>Team</dt>
+                <dd><span class="tag">Solo</span></dd>
+              </div>
+              <div>
+                <dt>Stack</dt>
+                <dd><span class="tag">C11</span><span class="tag">Emscripten</span><span class="tag">WebAssembly</span><span class="tag">TypeScript</span></dd>
+              </div>
+              <div>
+                <dt>Skills</dt>
+                <dd><span class="tag">Binary formats</span><span class="tag">Defensive parsing</span><span class="tag">Testing</span></dd>
+              </div>
+              <div>
+                <dt>2026</dt>
+                <dd>
+                  <ul class="checklist">
+                    <li>Bounds checked ELF reader</li>
+                    <li>32 bit files and archives</li>
+                    <li>Outputs aligned with GNU</li>
+                  </ul>
+                </dd>
+              </div>
+            </dl>
+          </aside>
+        </section>
+
+        <ul class="metrics" aria-label="Key figures">
+          <li><strong>32/32</strong><span>outputs identical to GNU binutils 2.40</span></li>
+          <li><strong>46,602</strong><span>damaged files read without a crash under AddressSanitizer</span></li>
+          <li>
+            <strong>4 formats</strong>
+            <span class="metrics__tags"><span class="tag">executables</span><span class="tag">objects</span><span class="tag">libraries</span><span class="tag">archives</span></span>
+          </li>
+          <li><strong>22 KB</strong><span>per tool in WebAssembly, served without a backend</span></li>
+        </ul>
+
+        <header class="section-head" id="demo">
+          <span class="section-head__index">01</span>
+          <div>
+            <h2>Try it</h2>
+            <p>Type a command, click a suggestion, or use the buttons under each file.</p>
+          </div>
+        </header>
+        <section id="app" class="workspace" aria-label="Demo">
+          <p class="loading">Loading the tools…</p>
+        </section>
+
+        <section class="section" id="architecture" aria-labelledby="arch-title">
+          <header class="section-head">
+            <span class="section-head__index">02</span>
+            <div>
+              <h2 id="arch-title">Architecture</h2>
+              <p>
+            One C library reads ELF files and archives; the two tools only format what it returns.
+            The same sources build the Linux binaries and the WebAssembly modules of this page.</p>
+            </div>
+          </header>
+          <div class="arch">
+            <div class="arch__col">
+              <span class="arch__label">common/</span>
+              <div class="arch__box arch__box--accent"><strong>elf_reader</strong><span>Validates the header and the section table, 32 and 64 bit, little endian, decoded byte by byte.</span></div>
+              <div class="arch__box"><strong>archive</strong><span>Members of static libraries, GNU and BSD long names.</span></div>
+              <div class="arch__box"><strong>file_buffer</strong><span>Loads the whole file once: parsing never touches the disk.</span></div>
+            </div>
+            <div class="arch__col">
+              <span class="arch__label">tools</span>
+              <div class="arch__box"><strong>nm/</strong><span>Collects .symtab, decides each type letter like BFD, sorts and prints.</span></div>
+              <div class="arch__box"><strong>objdump/</strong><span>-f: format, architecture, BFD flags, entry point. -s: hexadecimal dump.</span></div>
+            </div>
+            <div class="arch__col">
+              <span class="arch__label">builds</span>
+              <div class="arch__box"><strong>gcc → my_nm, my_objdump</strong><span>Linux binaries, also built with AddressSanitizer for the tests.</span></div>
+              <div class="arch__box"><strong>Emscripten → .wasm</strong><span>The same C, about 22 KB per tool, one fresh instance per command.</span></div>
+            </div>
+            <div class="arch__col">
+              <span class="arch__label">this page</span>
+              <div class="arch__box"><strong>TypeScript shell</strong><span>Parses the command line, history, completion, files in memory.</span></div>
+              <div class="arch__box"><strong>Explanations</strong><span>Reads the output back and explains each symbol type, flag and section.</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="quality" aria-labelledby="quality-title">
+          <header class="section-head">
+            <span class="section-head__index">03</span>
+            <div>
+              <h2 id="quality-title">Tested like a tool people rely on</h2>
+              <p>Every layer has its own tests, and the continuous integration runs them all on each push.</p>
+            </div>
+          </header>
+          <div class="quality">
+            <div class="quality__item"><strong>32</strong><h3>Golden cases</h3><p>Byte for byte comparison with GNU binutils 2.40: executables, objects, libraries, archives, broken files.</p></div>
+            <div class="quality__item"><strong>19</strong><h3>C unit tests</h3><p>Criterion: bounds checks, every symbol letter, archive names, command line.</p></div>
+            <div class="quality__item"><strong>46,602</strong><h3>Damaged files</h3><p>Truncated and corrupted copies of every sample, run in memory under AddressSanitizer and UBSan in 9 seconds: no crash allowed.</p></div>
+            <div class="quality__item"><strong>54</strong><h3>Web tests</h3><p>Vitest, including the WebAssembly builds against the same golden outputs, and Playwright in the browser.</p></div>
+          </div>
+        </section>
+
+        <section class="section" id="notes" aria-labelledby="how-title">
+          <header class="section-head">
+            <span class="section-head__index">04</span>
+            <div>
+              <h2 id="how-title">Notes</h2>
+              <p>Three choices that shape the project.</p>
+            </div>
+          </header>
+          <div class="how__grid">
+            <article>
+              <h3>A reader that never trusts the file</h3>
+              <p>
+                Every offset and size read from the file is checked against its length before use,
+                in 32 and 64 bit. A truncated or forged file is refused, never read out of bounds.
+                Damaged copies of every sample run under AddressSanitizer in the tests.
+              </p>
+            </article>
+            <article>
+              <h3>Same answer as GNU</h3>
+              <p>
+                Symbol letters follow the rules of the BFD library used by GNU binutils, and the
+                outputs are compared byte for byte with binutils 2.40 on 32 reference cases:
+                executables, objects, libraries, archives and broken files.
+              </p>
+            </article>
+            <article>
+              <h3>The real program, in your browser</h3>
+              <p>
+                Emscripten compiles the C code to WebAssembly. Each command starts a fresh instance,
+                like launching a binary: no server, no upload, and the page works offline once loaded.
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Designed and built by Arthur Dos Santos. Epitech project (2024), revised in 2026.</p>
+        <nav aria-label="Elsewhere">
+          <a href="https://github.com/arthurepitech">GitHub</a>
+          <a href="https://www.linkedin.com/in/arthur-dossantos-tech/">LinkedIn</a>
+        </nav>
+      </footer>
+    </div>
+    <div class="drop-overlay" aria-hidden="true"><p>Drop your file to inspect it</p></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
