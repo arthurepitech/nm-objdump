@@ -6,3 +6,4 @@ robustness_tests
 *.gcda
 *.gcno
 .DS_Store
+!tests/fixtures/bin/*
