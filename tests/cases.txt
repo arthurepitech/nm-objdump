@@ -1,0 +1,33 @@
+# name|tool|arguments (run from tests/fixtures/bin)
+nm_hello|nm|hello
+nm_hello_nopie|nm|hello_nopie
+nm_hello32|nm|hello32
+nm_hello_stripped|nm|hello_stripped
+nm_greet_o|nm|greet.o
+nm_greet32_o|nm|greet32.o
+nm_symbols_o|nm|symbols.o
+nm_libgreet_so|nm|libgreet.so
+nm_libgreet_a|nm|libgreet.a
+nm_two_files|nm|greet.o farewell.o
+nm_notes|nm|notes.txt
+nm_missing|nm|missing_file
+nm_truncated_header|nm|truncated_header
+nm_truncated_sections|nm|truncated_sections
+nm_corrupt|nm|corrupt_offsets
+od_f_hello|objdump|-f hello
+od_f_hello_nopie|objdump|-f hello_nopie
+od_f_hello32|objdump|-f hello32
+od_f_stripped|objdump|-f hello_stripped
+od_f_greet_o|objdump|-f greet.o
+od_f_libgreet_so|objdump|-f libgreet.so
+od_f_libgreet_a|objdump|-f libgreet.a
+od_s_hello|objdump|-s hello
+od_s_greet_o|objdump|-s greet.o
+od_s_hello32|objdump|-s hello32
+od_s_libgreet_a|objdump|-s libgreet.a
+od_fs_symbols|objdump|-fs symbols.o
+od_fs_two|objdump|-fs greet.o farewell.o
+od_notes|objdump|-f notes.txt
+od_missing|objdump|-s missing_file
+od_truncated|objdump|-f truncated_header
+od_corrupt|objdump|-s corrupt_offsets

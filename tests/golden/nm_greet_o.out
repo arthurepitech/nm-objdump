@@ -1,0 +1,4 @@
+0000000000000000 b calls
+000000000000000d T greet
+0000000000000000 T greet_name
+                 U printf

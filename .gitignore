@@ -1,12 +1,8 @@
-bootstrap/*
-.vscode/*
-ex_output/*
-*.log
-*.DS_Storemy_nm
+my_nm
 my_objdump
+unit_tests
+robustness_tests
 *.o
-*.a
 *.gcda
 *.gcno
-unit_tests
 .DS_Store

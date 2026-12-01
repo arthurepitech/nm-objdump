@@ -1,61 +1,41 @@
 /*
 ** EPITECH PROJECT, 2024
-** nmobjdump
+** nm-objdump
 ** File description:
-** my_nm
+** my_nm: lists the symbols of ELF files, like GNU nm
 */
 
-#pragma once
+#ifndef MY_NM_H_
+    #define MY_NM_H_
 
-#include <sys/stat.h>
-#include <sys/mman.h>
-#include <stdio.h>
-#include <unistd.h>
-#include <stdbool.h>
-#include <stdlib.h>
-#include <elf.h>
-#include <string.h>
+    #include <stdbool.h>
+    #include <stddef.h>
+    #include "elf_reader.h"
 
-typedef struct {
-    Elf64_Sym *sym;
-    char *strtab;
-} SymbolInfo;
+    #define EXIT_ERROR 84
 
-typedef struct SymTypTab_s {
-    int stt;
-    uint32_t sht;
-    uint32_t flag;
+typedef struct nm_symbol_s {
+    const char *name;
+    uint64_t value;
+    uint64_t order;
     char type;
-} SymTypTab_t;
+} nm_symbol_t;
 
-typedef struct {
-    void *file_memory;
-    size_t file_size;
-    bool is_64;
-    Elf64_Ehdr *ehdr64;
-    Elf32_Ehdr *ehdr32;
-    Elf64_Shdr *shdr64;
-    Elf32_Shdr *shdr32;
-    char *strtab;
-    char *filename;
-} Elf_File;
+typedef struct nm_symbol_list_s {
+    nm_symbol_t *items;
+    size_t count;
+} nm_symbol_list_t;
 
-int my_nm(char *filepath);
+int nm_path(const char *path, bool show_name);
+int nm_buffer(const char *name, const uint8_t *data, size_t size,
+    bool show_name);
+int nm_elf(const char *name, const uint8_t *data, size_t size);
 
-int open_file(char *filepath);
-void *get_file_memory(int file);
-struct stat get_file_stat(int file);
+char symbol_type(const elf_file_t *elf, const elf_symbol_t *symbol);
 
-Elf_File *init_elf_file(void *mapped_memory, size_t file_size);
-int process_elf_file(Elf_File *elf_file);
-bool is_elf_file(void *file_memory);
+bool collect_symbols(const elf_file_t *elf, const elf_section_t *symtab,
+    nm_symbol_list_t *list);
+void sort_symbols(nm_symbol_list_t *list);
+void print_symbols(const nm_symbol_list_t *list, bool is_64);
 
-int handle_elf_64(Elf_File *elf_file);
-bool check_file_integrity_64(Elf_File *elf_file);
-int symbol_prefix_rank(const char *name);
-bool check_sym_name(char *name);
-char get_symbol_type_64(Elf64_Sym *sym, Elf64_Shdr *shdr);
-void print_symbols_64(Elf_File *elf_file, int num_symbols
-    , Elf64_Sym *symtab, char *strtab);
-
-int handle_elf_32(void *file_memory);
+#endif /* !MY_NM_H_ */
