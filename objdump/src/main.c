@@ -1,49 +1,37 @@
 /*
 ** EPITECH PROJECT, 2024
-** nmobjdump
+** nm-objdump
 ** File description:
-** main
+** my_objdump entry point
 */
 
-#include "../include/my_objdump.h"
+#include <stdlib.h>
+#include "my_objdump.h"
 
-int number_of_files(my_objdump_t *objdump)
+static int run(const objdump_options_t *options)
 {
-    int i = 0;
+    int status = 0;
 
-    while (objdump->files_path[i] != NULL)
-        i++;
-    return i;
+    if (options->file_count == 0)
+        return objdump_path("a.out", options);
+    for (int i = 0; i < options->file_count; i++)
+        if (objdump_path(options->files[i], options) != 0)
+            status = EXIT_ERROR;
+    return status;
 }
 
-int run_objdump(my_objdump_t *objdump, char **av, int ac)
+int main(int argc, char **argv)
 {
-    if (ac < 3) {
-        if (my_objdump("a.out", objdump) != 0) {
-            destroy_my_objdump(objdump);
-            return 84;
-        } else {
-            destroy_my_objdump(objdump);
-            return 0;
-        }
-    }
-    for (int i = 0; i < number_of_files(objdump); i++) {
-        if (my_objdump(objdump->files_path[i], objdump) != 0) {
-            destroy_my_objdump(objdump);
-            return 84;
-        }
-    }
-    destroy_my_objdump(objdump);
-    return 0;
-}
+    objdump_options_t options = {false, false, NULL, 0};
+    options_status_t parsed = parse_options(argc, argv, &options);
+    int status = 0;
 
-int main(int ac, char **av)
-{
-    my_objdump_t *objdump = init_my_objdump(ac, av);
-
-    if (objdump->flags[0] == '\0' || objdump == NULL) {
-        destroy_my_objdump(objdump);
-        return print_help();
-    }
-    return run_objdump(objdump, av, ac);
+    if (parsed == OPTIONS_HELP)
+        print_usage(stdout);
+    else if (parsed == OPTIONS_ERROR)
+        status = EXIT_ERROR;
+    else
+        status = run(&options);
+    free(options.files);
+    return status;
 }

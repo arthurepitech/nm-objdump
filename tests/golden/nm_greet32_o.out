@@ -1,0 +1,6 @@
+         U _GLOBAL_OFFSET_TABLE_
+00000000 T __x86.get_pc_thunk.ax
+00000000 b calls
+00000015 T greet
+00000000 T greet_name
+         U printf

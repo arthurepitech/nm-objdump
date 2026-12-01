@@ -1,5 +1,10 @@
-bootstrap/*
-.vscode/*
-ex_output/*
-*.log
-*.DS_Store
+my_nm
+my_objdump
+unit_tests
+robustness_tests
+*.o
+*.gcda
+*.gcno
+.DS_Store
+!tests/fixtures/bin/*
+__pycache__/

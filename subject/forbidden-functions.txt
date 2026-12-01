@@ -1,0 +1,20 @@
+# What the subject (B-PSU-400 nm/objdump) forbids, read by ci/check_subject.py.
+# "Unauthorized functions: exec*, system and any other function which could execute nm
+# or objdump." Every other function of the C library is allowed. One shell pattern per line.
+# The exec family, including the variants that do not start with exec.
+exec*
+fexecve
+# A shell, or a new process that could load another program.
+system
+popen
+wordexp
+posix_spawn*
+fork
+vfork
+clone
+clone3
+# Indirect routes to execve: a raw system call, or a function looked up at run time.
+syscall
+dlopen
+dlsym
+dlvsym
